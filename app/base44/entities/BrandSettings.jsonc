@@ -1,0 +1,150 @@
+{
+  "name": "BrandSettings",
+  "type": "object",
+  "properties": {
+    "company_name": {
+      "type": "string"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "about": {
+      "type": "string"
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "brand_voice": {
+      "type": "string"
+    },
+    "target_audience": {
+      "type": "string"
+    },
+    "content_categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "default_hashtags": {
+      "type": "string"
+    },
+    "default_post_count": {
+      "type": "number",
+      "default": 6
+    },
+    "default_times": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "default_days": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "timezone": {
+      "type": "string",
+      "default": "America/Los_Angeles"
+    },
+    "website": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "logo_url": {
+      "type": "string"
+    },
+    "mascot_url": {
+      "type": "string"
+    },
+    "avoid_words": {
+      "type": "string"
+    },
+    "channel_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "art_style": {
+      "type": "string"
+    },
+    "facebook_art_style": {
+      "type": "string"
+    },
+    "instagram_art_style": {
+      "type": "string"
+    },
+    "facebook_url": {
+      "type": "string"
+    },
+    "instagram_url": {
+      "type": "string"
+    },
+    "facebook_content_notes": {
+      "type": "string"
+    },
+    "instagram_content_notes": {
+      "type": "string"
+    },
+    "epk_url": {
+      "type": "string"
+    },
+    "soundcloud_url": {
+      "type": "string"
+    },
+    "linktree_url": {
+      "type": "string"
+    },
+    "booking_email": {
+      "type": "string"
+    },
+    "representation": {
+      "type": "string"
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# Private runtime state. Never publish or commit these files.
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+credential-key/
+remote.json
+
+# Generated dependencies and web build.
+app/node_modules/
+app/dist/
+app/.vite/
+.DS_Store

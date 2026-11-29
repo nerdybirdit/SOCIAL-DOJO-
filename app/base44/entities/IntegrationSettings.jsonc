@@ -1,0 +1,147 @@
+{
+  "name": "IntegrationSettings",
+  "type": "object",
+  "properties": {
+    "publisher": {
+      "type": "string",
+      "enum": [
+        "zernio",
+        "buffer",
+        "manual"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "gray"
+      ]
+    },
+    "zernio_base_url": {
+      "type": "string"
+    },
+    "zernio_has_key": {
+      "type": "boolean",
+      "default": false
+    },
+    "zernio_connected": {
+      "type": "boolean",
+      "default": false
+    },
+    "zernio_last_tested_at": {
+      "type": "string"
+    },
+    "zernio_test_message": {
+      "type": "string"
+    },
+    "buffer_base_url": {
+      "type": "string"
+    },
+    "buffer_has_key": {
+      "type": "boolean",
+      "default": false
+    },
+    "buffer_connected": {
+      "type": "boolean",
+      "default": false
+    },
+    "buffer_organization_id": {
+      "type": "string"
+    },
+    "buffer_organization_name": {
+      "type": "string"
+    },
+    "buffer_last_tested_at": {
+      "type": "string"
+    },
+    "buffer_test_message": {
+      "type": "string"
+    },
+    "buffer_accounts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "zernio_accounts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "default_channel_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "default_channel_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allow_paid_models": {
+      "type": "boolean",
+      "default": false
+    },
+    "require_artwork": {
+      "type": "boolean",
+      "default": true
+    },
+    "disconnected_channel_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "media_provider": {
+      "type": "string",
+      "enum": [
+        "local",
+        "cloudflare",
+        "fal"
+      ]
+    },
+    "media_quality": {
+      "type": "string",
+      "enum": [
+        "fast",
+        "standard"
+      ]
+    },
+    "cloudflare_account_id": {
+      "type": "string"
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

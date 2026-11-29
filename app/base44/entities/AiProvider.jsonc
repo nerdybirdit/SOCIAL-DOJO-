@@ -1,0 +1,127 @@
+{
+  "name": "AiProvider",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "provider_type": {
+      "type": "string",
+      "enum": [
+        "openrouter",
+        "ollama",
+        "gemini",
+        "groq",
+        "mistral",
+        "cerebras",
+        "cloudflare",
+        "nvidia",
+        "sambanova",
+        "together",
+        "fireworks",
+        "deepinfra",
+        "deepseek",
+        "anthropic",
+        "openai",
+        "custom"
+      ]
+    },
+    "base_url": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "has_key": {
+      "type": "boolean",
+      "default": false
+    },
+    "key_hint": {
+      "type": "string"
+    },
+    "free_only": {
+      "type": "boolean",
+      "default": true
+    },
+    "cost_note": {
+      "type": "string"
+    },
+    "is_primary": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_fallback": {
+      "type": "boolean",
+      "default": false
+    },
+    "connected": {
+      "type": "boolean",
+      "default": false
+    },
+    "last_tested_at": {
+      "type": "string"
+    },
+    "test_message": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "fallback_order": {
+      "type": "number",
+      "default": 1
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "generation_order": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "required": [
+    "label",
+    "provider_type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "name": "PublishJob",
+  "type": "object",
+  "properties": {
+    "post_id": {
+      "type": "string"
+    },
+    "post_title": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string",
+      "enum": [
+        "zernio",
+        "buffer",
+        "manual"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "gray"
+      ]
+    },
+    "channel_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "channel_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scheduled_for": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "submitted",
+        "scheduled",
+        "published",
+        "failed"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "blue",
+        "green",
+        "red"
+      ]
+    },
+    "provider_post_id": {
+      "type": "string"
+    },
+    "provider_response": {
+      "type": "object"
+    },
+    "error": {
+      "type": "string"
+    },
+    "attempt": {
+      "type": "number",
+      "default": 1
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "submitted_at": {
+      "type": "string"
+    },
+    "brand_id": {
+      "type": "string"
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

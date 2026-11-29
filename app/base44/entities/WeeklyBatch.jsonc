@@ -1,0 +1,117 @@
+{
+  "name": "WeeklyBatch",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "week_start": {
+      "type": "string"
+    },
+    "week_end": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "generated",
+        "reviewing",
+        "approved",
+        "archived"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "green",
+        "gray"
+      ]
+    },
+    "provider_label": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "post_count": {
+      "type": "number"
+    },
+    "plan": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "topics": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "brand_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    }
+  }
+}

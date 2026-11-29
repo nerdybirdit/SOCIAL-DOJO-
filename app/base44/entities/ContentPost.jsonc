@@ -1,0 +1,341 @@
+{
+  "name": "ContentPost",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "campaign_id": {
+      "type": "string"
+    },
+    "campaign": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "facebook",
+        "instagram",
+        "tiktok",
+        "x",
+        "linkedin",
+        "youtube"
+      ],
+      "enumColors": [
+        "blue",
+        "pink",
+        "gray",
+        "gray",
+        "blue",
+        "red"
+      ]
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "single_image",
+        "carousel",
+        "reel",
+        "short_video",
+        "story",
+        "text",
+        "link"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "pink",
+        "yellow",
+        "gray",
+        "green"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "idea",
+        "draft",
+        "needs_artwork",
+        "ready_for_review",
+        "changes_requested",
+        "approved",
+        "queued",
+        "scheduled",
+        "publishing",
+        "published",
+        "failed",
+        "archived"
+      ],
+      "enumColors": [
+        "gray",
+        "gray",
+        "purple",
+        "blue",
+        "yellow",
+        "green",
+        "yellow",
+        "blue",
+        "yellow",
+        "green",
+        "red",
+        "gray"
+      ]
+    },
+    "headline": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    },
+    "cta": {
+      "type": "string"
+    },
+    "hashtags": {
+      "type": "string"
+    },
+    "link": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "artwork_concept": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "media_url": {
+      "type": "string"
+    },
+    "media_type": {
+      "type": "string"
+    },
+    "media_name": {
+      "type": "string"
+    },
+    "media_asset_id": {
+      "type": "string"
+    },
+    "media_thumbnail": {
+      "type": "string"
+    },
+    "requires_artwork": {
+      "type": "boolean",
+      "default": true
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "headline": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "cta": {
+            "type": "string"
+          },
+          "hashtags": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "media_url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scheduled_date": {
+      "type": "string"
+    },
+    "scheduled_time": {
+      "type": "string"
+    },
+    "scheduled_for": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "America/Los_Angeles"
+    },
+    "week_start": {
+      "type": "string"
+    },
+    "batch_id": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string"
+    },
+    "approval_note": {
+      "type": "string"
+    },
+    "changes_note": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "number",
+      "default": 0
+    },
+    "publish_provider": {
+      "type": "string"
+    },
+    "publish_channel_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provider_post_id": {
+      "type": "string"
+    },
+    "provider_status": {
+      "type": "string"
+    },
+    "published_url": {
+      "type": "string"
+    },
+    "publish_error": {
+      "type": "string"
+    },
+    "publish_attempts": {
+      "type": "number",
+      "default": 0
+    },
+    "last_publish_at": {
+      "type": "string"
+    },
+    "reach": {
+      "type": "number",
+      "default": 0
+    },
+    "engagement": {
+      "type": "number",
+      "default": 0
+    },
+    "clicks": {
+      "type": "number",
+      "default": 0
+    },
+    "metrics_source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "api"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ]
+    },
+    "metrics_note": {
+      "type": "string"
+    },
+    "archived": {
+      "type": "boolean",
+      "default": false
+    },
+    "brand_id": {
+      "type": "string"
+    },
+    "approved_destination": {
+      "type": "object",
+      "properties": {
+        "brand_id": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "channel_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    }
+  }
+}

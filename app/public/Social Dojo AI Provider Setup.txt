@@ -1,0 +1,274 @@
+SOCIAL DOJO WINDOWS SETUP AND USER GUIDE
+Package KB_2026.11.19_v2.7.4.zip
+Updated November 19, 2026
+
+1. Start here
+
+Package
+KB_2026.11.19_v2.7.4.zip contains SocialDojoSetup.exe, this Windows manual, and Social Dojo AI Provider Setup.txt. The package date and version identify this download.
+
+Extract the download
+Open File Explorer and find the ZIP. Right-click it, choose Extract All, select a destination, then click Extract. Open the extracted folder. Keep the manual available while you run the installer.
+
+What you need
+Use a Windows x64 PC and your regular Windows account. Connect to the internet for the first installation and keep the PC plugged in. Missing tools and models require several gigabytes of downloads. The installer puts the app and data in your Windows user profile.
+
+Your own accounts
+Enter API keys from your own accounts when you choose to connect services. Setup can skip Zernio, Buffer and phone access. The distributed installer contains no saved connected accounts or API keys.
+
+First-use order
+Install the app, connect social publishers, set up a company profile for each business or artist, select your primary writing AI, then create a small content plan. Review the saved draft and its account before sending it.
+
+Find the right instructions
+Pages 2-4 follow the six installer steps. Page 5 covers WinGet. Pages 6-9 cover connections, companies and AI. Pages 10-12 cover planning, approval, projects and phone access. Page 13 covers recovery. Use the PDF bookmarks to jump to a topic.
+
+2. Installer steps 1 and 2
+
+Open the installer
+Double-click SocialDojoSetup.exe in the extracted folder. In the Social Dojo Setup welcome window, click Next. The installer extracts its files and opens a PowerShell setup window. Leave that window open while it works.
+
+Answer the prompts
+Type each answer in the setup window and press Enter. At a prompt ending in [y/N], Enter selects No. At Open this page now? [Y/n], Enter selects Yes. A secure API-key prompt can hide pasted characters.
+
+1 of 6 - Install dependencies
+At Continue with automatic setup? [y/N], type Y and press Enter. Choosing No exits configuration after extracting the app. Reopen the installer to resume. Setup reuses supported tools it detects and downloads missing Ollama, FFmpeg, ComfyUI and AI models.
+
+Choose CPU or NVIDIA
+If Use CPU for artwork instead of NVIDIA? [y/N] appears, type Y for the CPU configuration tested here. CPU images can take several minutes. If no NVIDIA adapter is detected on the first run, setup selects CPU automatically. Cloudflare artwork can be configured after installation.
+
+2 of 6 - Start services and verify models
+Setup starts its local services, checks that ComfyUI can see the image checkpoint, and downloads llama3.2:3b for Ollama when needed. It adds Local Ollama to the writing providers. Wait for the next numbered step.
+
+If setup stops
+Read the error before closing the window. A missing WinGet message is covered on page 5. Check the internet connection and free space after a download failure. Reopen the installer to retry. Keep the exact error and step number for support.
+
+3. Installer steps 3 and 4
+
+3 of 6 - Zernio publishing
+At Set up zernio now? [y/N], press Enter to skip or type Y to connect your own Zernio account. At Open this page now? [Y/n], press Enter to open the provider website. Sign in there and obtain an API key.
+
+Enter the Zernio key
+Return to setup. Paste the key at the secure API-key prompt and press Enter. The characters may remain hidden. Leave the prompt blank and press Enter to skip. Setup attempts to save and test the key and import its social channels.
+
+4 of 6 - Buffer publishing
+Follow the same process for your own Buffer account. The API key comes from Buffer Settings > API. Setup attempts to save, test and sync the connection. Both publishers can be connected at the same time.
+
+Connect pages at the provider
+The API key gives Social Dojo access to social destinations already connected in that publisher account. Add the Facebook page, Instagram profile or other destination in Zernio or Buffer first. Complete its sign-in and permission steps.
+
+Check the imported accounts
+After setup, open Integrations and look at Connected channels. Confirm the account names and platforms. The Buffer connection test reports workspaces and social accounts separately. One workspace can contain several social accounts.
+
+Choose publishing destinations later
+Choose the accounts for a content plan in AI Studio. Each saved draft keeps its account and publisher. Approval Queue shows the Publishing account for final review. There is no global publisher selector in Integrations.
+
+4. Installer steps 5 and 6
+
+5 of 6 - Optional access from another device
+At Also set up private access from a phone or another computer? [y/N], press Enter to use only this PC, or type Y to configure Tailscale access. Local use can continue when phone access is skipped.
+
+Finish private access
+Follow the Tailscale sign-in, Windows administrator and HTTPS prompts if shown. Return to setup after browser approvals. Copy the private HTTPS link printed by setup. Phone instructions are on page 12.
+
+6 of 6 - Desktop shortcuts
+Setup creates Social Dojo and Restart Social Dojo shortcuts. It opens the app in your default browser. At Press Enter to close Setup, press Enter once.
+
+Open the installed app
+Use the Social Dojo desktop shortcut on later visits. The installed Windows build opens http://127.0.0.1:5191/. A browser page depends on its local services, so open the shortcut before typing the address.
+
+First connection checks
+In Integrations, test Local Ollama with Test. If you connected publishers, use Test all connections on each publisher card and inspect Connected channels. Then create your company profiles in Brand Settings.
+
+Make a small first plan
+Select one social account in AI Studio, choose dates and a topic, and leave Generate artwork with the plan off for a text-first test. Click Generate posts. Confirm that the saved draft appears in Approval Queue and Calendar.
+
+5. Install or repair WinGet
+
+Use Microsoft App Installer
+If setup says WinGet is missing, open Microsoft Store and search for App Installer from Microsoft Corporation. Install or update it, wait for completion, then reopen SocialDojoSetup.exe.
+
+Check in a regular PowerShell window
+Open Start, type Windows PowerShell, and open it normally. Run the following command. A version number confirms that WinGet is available to your account.
+winget --version
+
+Repair through an administrator window
+If the Store route fails, open Windows PowerShell as administrator. Run each command separately and wait for it to finish. If asked to trust the named PSGallery repository, type Y and press Enter.
+Install-PackageProvider -Name NuGet -Force
+Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery
+Repair-WinGetPackageManager -AllUsers
+
+Register App Installer if needed
+Close that window. In regular PowerShell, run the following command if App Installer is installed but winget is still unrecognized. Reopen PowerShell and check winget --version again.
+Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe
+
+Check Ollama installation
+If setup still cannot install Ollama, run these commands separately, then reopen the installer when Ollama reports a version.
+winget install --id Ollama.Ollama --exact --source winget
+ollama --version
+
+6. Manage publisher connections
+
+Save a primary connection
+In Integrations, find Zernio or Buffer. The API addresses are prefilled. Paste your own API key into the provider's key field and click Save. Saving a key automatically attempts to sync its social channels.
+
+Add another connection
+Use Add another Zernio account or Add another Buffer account. Enter a label that helps you identify that login and paste its own API key. Click Add Zernio account or Add Buffer account. Check the synced destinations at the bottom.
+
+Read Connected channels
+This section combines synced destinations from both publishers. It shows the account name, social platform, publisher and connection group. A provider key can expose several destinations. Adding a key does not create a Facebook or Instagram account.
+
+Test every saved key
+Click Test all connections on a publisher card. Review the result for each saved login. Buffer reports workspace and social-account counts. Use Sync channels after changing the destinations in the provider's own dashboard.
+
+Disconnect a saved login
+Each saved connection has a Disconnect control, including the initial primary connection. Confirm the selected login. Social Dojo removes that stored key and its synced channels. Other saved publisher connections remain available.
+
+Disconnect one social destination
+Use Disconnect beside an individual row under Connected channels. It stays excluded from subsequent syncs. To bring excluded channels back, use Restore disconnected channels on the publisher card, then Sync channels. Adding a publisher connection again reconnects destinations available through that key.
+
+7. Company profiles and platforms
+
+Choose or add a company
+Open Brand Settings. Select the company in Company profile, or click Add company for a new business or artist. Enter its name and shared details. Each company has its own saved profile.
+
+Switch Facebook and Instagram
+Use the Facebook and Instagram tabs directly below the company dropdown. The panel shows the selected company and platform together. Its linked social accounts appear as account cards without checkboxes.
+
+Link a social account
+In the platform panel, choose a destination from Add account. An account already linked to another company is labelled with that company. Use Remove from company to remove a link. Click Save brand to apply the assignments.
+
+Enter the platform details
+The selected tab has its page or profile URL, content instructions and artwork style. These are separate for Facebook and Instagram. Blank artwork-style fields use Default photo and artwork style, then the built-in photographic style.
+
+Enter shared company facts
+Below the platform panel, enter the company bio, services or offerings, audience, voice, content pillars and contact details. Fill in relevant website, booking email, EPK, SoundCloud and Linktree fields. Save brand. These facts guide the writing AI.
+
+Use accurate brand information
+Use the artist profile for an individual performer and the label profile for the collective or business. Link each social destination to the correct company. New plans automatically use those links. Switching tabs retains entered values; save before choosing another company.
+
+8. Writing AI and backup switches
+
+Configure a provider
+In Integrations, find the provider card and click Configure, or use Add provider. Enter its API key and model. Fetch lists models where supported. You can enter the exact model ID shown in the provider's own console. Save provider, then click Test.
+
+Select one Primary
+Turn Primary on for the provider you want to write first. Selecting a new Primary clears the previous selection. Primary and Use as backup are mutually exclusive on one provider. At least one enabled Primary is needed for generation.
+
+Choose backups
+Turn Use as backup on for any providers to try after the Primary fails. Set Backup order to 1, 2, 3 and so on. Lower numbers run first. Turning Backup off keeps the saved settings and removes that provider from fallback.
+
+Understand failures and credits
+Authentication, insufficient balance, quota, rate-limit, connection and generation-format errors can trigger the next enabled backup. Each cloud provider uses its own credits or billing. A Test sends a real request. Check balances in that provider's dashboard.
+
+Configure Ollama
+For this PC, use http://127.0.0.1:11434/v1 and Fetch to choose an installed model. The installer adds llama3.2:3b. Local CPU generation can be slower than cloud AI. A remote Ollama address must be reachable and include any required bearer token.
+
+Free models and disabled providers
+OpenRouter Free models only restricts requests to :free model IDs or openrouter/free. For other services, use the provider's account limits and billing controls. Disable excludes a provider while keeping its key and settings. Use Enable to include it again.
+
+9. Artwork integrations and styles
+
+Choose the photo service
+Open Integrations > Artwork integrations. Choose Local ComfyUI, Cloudflare FLUX Schnell, or fal. Click Save artwork provider after changing the selection. Text-provider keys and artwork keys are configured separately.
+
+Connect Cloudflare FLUX Schnell
+Enter your Cloudflare Account ID and an API token with Workers AI access to that account. Paste them in their separate fields and save. The image integration uses four-step FLUX Schnell. Generate test picture makes one real image and uses provider quota.
+
+Understand free cloud usage
+Cloudflare Workers Free includes a limited daily Workers AI allocation. Free-plan requests stop when its quota is exhausted. Paid accounts may bill beyond their included allocation. Check usage and billing in your Cloudflare dashboard. Service capacity affects response time.
+
+Use local ComfyUI
+Choose Local ComfyUI and select Fast draft or Standard. Fast draft uses 384px and eight steps. Standard uses 512px and twenty steps. Fast draft trades detail for speed. Local generation has no API charges, but CPU rendering can still take time.
+
+Use fal
+Choose fal and enter your own fal key, then save. fal API generation uses paid account credits. Cloudflare handles photos; local ComfyUI handles video in Cloudflare mode. Selecting fal enables its image and video paths.
+
+Set the platform's appearance
+Open Brand Settings, choose the company, then Facebook or Instagram. Edit that platform's artwork style and save. For Nerdy Bird's Facebook theme, describe a charcoal background, bright yellow and vivid purple editorial shapes. Leave Instagram's override blank to use the photographic default when its company default is blank.
+
+Generate only when requested
+In the planner, Generate artwork with the plan is off by default. A photo or video request starts only when you select that option or explicitly click a Generate action on a draft. Uploading your own file is available in Approval Queue.
+
+10. Create a content plan
+
+Open the planner
+Open AI Studio and click Plan ahead to expand Weekly content planner. Choose the date range, number of posting days, posts per day and posting time. Start with a small plan while testing a new connection.
+
+Choose the social accounts
+Use Social accounts for this plan to add each destination from the dropdown. The selected accounts appear below it. Remove takes a destination out of this plan. The selected destinations determine the platforms and publishers.
+
+Use the linked company
+Each selected account uses its company from Brand Settings. A plan spanning several companies generates separate content for each company. If an account has no assignment, link it to its company in Brand Settings before generating.
+
+Enter topics or supply media
+Enter Topics or promotional focus. You can also upload Artwork to attach to generated posts. Check the preview and format for each platform. TikTok requires video. Project names and company selection are handled automatically from the accounts.
+
+Choose text or text with media
+Leave Generate artwork with the plan unchecked for a text-only preview and click Generate posts. Select it to include artwork and click Generate posts and media. Cloud requests and local image requests can take different amounts of time.
+
+Check the saved result
+The planner saves the drafts automatically after generation and media preparation. Use Open Approval Queue or View saved posts in Calendar. Missing media sends a required-artwork draft to Needs artwork. If saving fails, inspect the error and existing queue before using Retry saving to Approval Queue.
+
+11. Review, attach media and send
+
+Find the draft
+Open Approval Queue. Ready for review contains drafts ready for a human decision. Needs artwork contains drafts requiring media. Changes requested contains drafts sent back for changes. Review the caption, account, media and schedule.
+
+Upload your own file
+Use Upload photo or video on the draft card, or use Edit. Existing media has a Replace photo or video control. The app accepts supported image and video files up to 25 MB. For TikTok, use a video or a GIF that can convert to MP4. GIF-to-video conversion has a 4 MB input limit.
+
+Generate inside Edit
+Open Edit and choose its Generate artwork action when needed. Wait for the preview, then save the edit. Saving completed artwork moves a Needs artwork draft into Ready for review. The image stays attached when you return to the queue.
+
+Use Approve and send
+Select or confirm Publishing account and check the scheduled date and time. Click Approve and send to approve the draft and submit it to that publisher. This action uses the saved media. Artwork generation is a separate action.
+
+Check delivery requirements
+Zernio uploads locally stored media during submission. Buffer requires a publicly reachable media URL; a locally stored /nb-media/ attachment is blocked with an onscreen warning. Confirm required permissions and media compatibility with the chosen publisher.
+
+Check the result before retrying
+Look in Publishing for the submission status and Calendar for its date. If a request fails after submission, check the publisher's own queue before retrying to avoid a duplicate. Editing approved content sends it back for another review.
+
+12. Projects and phone access
+
+Find past plans
+Open Projects in the sidebar. Saved plans are named from their selected accounts. Each project shows its date range, account destinations, post count and status. Older weekly batches appear here automatically.
+
+Filter by account and month
+Choose an account or a month to narrow the project list. Clear filters returns to all projects. Expand View planned posts to inspect individual draft dates, accounts and statuses. View calendar opens its month.
+
+Approve a plan
+Approve plan records a plan-level review. Each post still needs its individual approval in Approval Queue before it can be sent. Check the actual draft and destination even when the project is marked approved.
+
+Open on a phone
+Use the private HTTPS link printed by the installer's Tailscale setup. Install Tailscale on the phone, sign in to the same account and connect. Open the private link in the phone browser. Keep this PC awake with Social Dojo running.
+
+Save a phone shortcut
+On iPhone, open the private address in Safari, choose Share, then Add to Home Screen. Use the Social Dojo icon to return. The phone page still depends on the running PC and its network connection.
+
+Check the private route
+If the link stops working, open Social Dojo on the PC first. Confirm Tailscale is connected on both devices. This read-only PowerShell command displays configured routes. The installed app's route should point to its local port 5191.
+& "$env:ProgramFiles\Tailscale\tailscale.exe" serve status
+
+13. Recovery and support
+
+App page cannot open
+Double-click Restart Social Dojo and wait for the browser. For the installed build, this command checks whether something is listening on port 5191. TcpTestSucceeded with True indicates a listener.
+Test-NetConnection 127.0.0.1 -Port 5191
+
+Writing is slow or fails
+In Integrations, confirm the selected Primary and run Test. Check its key, model and balance. An unavailable cloud provider may fall back to local Ollama, which can take longer. The backup order controls which provider is tried next.
+
+Photos fail or are slow
+Check Artwork integrations for the selected service. Cloudflare errors can indicate a wrong Account ID, missing token permission or exhausted quota. Local photos need ComfyUI and its checkpoint. Use Fast draft for a smaller local preview. Retry setup in CPU mode after a local CUDA failure.
+
+Models and downloads
+Check free space and the internet connection after an interrupted download. Follow the error for the exact corrupt archive or incomplete dependency directory. To inspect Ollama models, run this command and look for llama3.2:3b.
+(Invoke-RestMethod http://127.0.0.1:11434/api/tags).models.name
+
+Find app files and logs
+In File Explorer, paste %LOCALAPPDATA%\SocialDojoDesktop to find installed app files. Paste %LOCALAPPDATA%\SocialDojoCustomerData\logs to find installed-build logs. Share the failing step, provider and error text with support. Keep API keys and private phone links out of screenshots.
+
+Before real publishing
+Verify a small plan, its account mapping, uploaded or generated media, and the date and time. Authentication and channel fetching are separate from live publishing. A real publisher submission is needed to verify delivery to that destination.
+
